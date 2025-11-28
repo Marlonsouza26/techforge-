@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo completo de computadores, notebooks, periféricos e componentes gamer da TechForge.">
+    
+    <title>Produtos | TechForge - Hardware Gamer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="glow-effect" aria-hidden="true"></div>
+
+    <!-- ========== CABEÇALHO ========== -->
+    <header class="cabecalho cabecalho--scrolled" id="cabecalho">
+        <div class="cabecalho__container">
+            <a href="index.html" class="cabecalho__logo">
+                <div class="cabecalho__logo-icon">⚡</div>
+                <span>TECH</span>FORGE
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="navegacao" id="navegacao">
+                <ul class="navegacao__lista">
+                    <li><a href="index.html" class="navegacao__link">Home</a></li>
+                    <li><a href="produtos.html" class="navegacao__link navegacao__link--ativo">Produtos</a></li>
+                    <li><a href="#pcs" class="navegacao__link">PCs Gamer</a></li>
+                    <li><a href="#perifericos" class="navegacao__link">Periféricos</a></li>
+                    <li><a href="cadastro.html" class="navegacao__link">Cadastro</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cabecalho__acoes">
+                <div class="cabecalho__busca">
+                    <span class="cabecalho__busca-icon">🔍</span>
+                    <input type="search" class="cabecalho__busca-input" placeholder="Buscar produtos..." id="buscaInput">
+                </div>
+                
+                <button class="btn-carrinho" id="btnCarrinho" aria-label="Abrir carrinho">
+                    🛒
+                    <span class="btn-carrinho__contador" id="carrinhoContador">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MAIN ========== -->
+    <main id="conteudo-principal">
+        
+        <!-- Hero da Página -->
+        <section class="secao" style="padding-top: calc(var(--espaco-24) + 80px); text-align: center;">
+            <div class="container">
+                <span class="secao__subtitulo">Catálogo Completo</span>
+                <h1 class="secao__titulo">Nossos Produtos</h1>
+                <div class="linha-decorativa"></div>
+                <p class="secao__descricao">
+                    Encontre o hardware perfeito para seu setup. 
+                    Filtre por categoria, preço ou marca.
+                </p>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <section class="secao" style="padding-top: 0;">
+            <div class="container">
+                <div class="filtros-container" id="filtrosContainer">
+                    <div class="filtro-grupo">
+                        <button class="filtro-btn filtro-btn--ativo" data-filtro="todos">Todos</button>
+                        <button class="filtro-btn" data-filtro="pc">PCs Gamer</button>
+                        <button class="filtro-btn" data-filtro="notebook">Notebooks</button>
+                        <button class="filtro-btn" data-filtro="monitor">Monitores</button>
+                        <button class="filtro-btn" data-filtro="periferico">Periféricos</button>
+                        <button class="filtro-btn" data-filtro="componente">Componentes</button>
+                    </div>
+                    
+                    <div class="filtro-grupo">
+                        <label class="filtro-label" for="ordenar">Ordenar:</label>
+                        <select class="filtro-select" id="ordenar">
+                            <option value="relevancia">Relevância</option>
+                            <option value="menor-preco">Menor Preço</option>
+                            <option value="maior-preco">Maior Preço</option>
+                            <option value="nome">Nome A-Z</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Contador de Resultados -->
+                <p style="color: var(--cor-texto-muted); margin-bottom: var(--espaco-6);" id="resultadosContador">
+                    Mostrando <strong id="qtdProdutos">0</strong> produtos
+                </p>
+            </div>
+        </section>
+
+        <!-- Grid de Produtos -->
+        <section class="secao secao--alt" id="pcs" style="padding-top: var(--espaco-8);">
+            <div class="container">
+                <div class="produtos-grid" id="produtosGrid">
+                    <!-- Produtos serão inseridos via JavaScript -->
+                </div>
+                
+                <!-- Estado Vazio -->
+                <div class="carrinho__vazio" id="produtosVazio" style="display: none;">
+                    <div class="carrinho__vazio-icone">🔍</div>
+                    <p class="carrinho__vazio-texto">Nenhum produto encontrado com os filtros selecionados.</p>
+                    <button class="btn btn-outline" onclick="limparFiltros()">Limpar Filtros</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner -->
+        <section class="secao">
+            <div class="container">
+                <div style="background: var(--cor-fundo-card); border: 1px solid var(--cor-borda); border-radius: var(--borda-radius-xl); padding: var(--espaco-10); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--espaco-6);">
+                    <div>
+                        <h3 style="font-family: var(--fonte-titulo); font-size: var(--texto-2xl); margin-bottom: var(--espaco-2);">
+                            🎯 Não encontrou o que procura?
+                        </h3>
+                        <p style="color: var(--cor-texto-secundario); margin: 0;">
+                            Entre em contato conosco e faremos um orçamento personalizado.
+                        </p>
+                    </div>
+                    <a href="cadastro.html" class="btn btn-primario">
+                        Solicitar Orçamento
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== CARRINHO LATERAL ========== -->
+    <div class="carrinho-overlay" id="carrinhoOverlay"></div>
+    <aside class="carrinho-lateral" id="carrinhoLateral">
+        <div class="carrinho__cabecalho">
+            <h2 class="carrinho__titulo">🛒 Meu Carrinho</h2>
+            <button class="carrinho__fechar" id="carrinhoFechar" aria-label="Fechar carrinho">✕</button>
+        </div>
+        
+        <div class="carrinho__conteudo" id="carrinhoConteudo"></div>
+        
+        <div class="carrinho__rodape" id="carrinhoRodape">
+            <div class="carrinho__resumo">
+                <div class="carrinho__resumo-linha">
+                    <span>Subtotal</span>
+                    <span id="carrinhoSubtotal">R$ 0,00</span>
+                </div>
+                <div class="carrinho__resumo-linha">
+                    <span>Frete</span>
+                    <span id="carrinhoFrete">Calcular</span>
+                </div>
+                <div class="carrinho__resumo-total">
+                    <span>Total</span>
+                    <span id="carrinhoTotal">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="btn btn-primario" style="width: 100%;" id="btnFinalizar">
+                Finalizar Compra
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape__grid">
+                <div>
+                    <p class="rodape__logo"><span>TECH</span>FORGE</p>
+                    <p class="rodape__descricao">
+                        Sua loja de hardware gamer de confiança. 
+                        Os melhores componentes, os melhores preços.
+                    </p>
+                    <div class="rodape__social">
+                        <a href="#" class="rodape__social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="rodape__social-link" aria-label="YouTube">▶️</a>
+                        <a href="#" class="rodape__social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="rodape__social-link" aria-label="Discord">🎮</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Navegação</h4>
+                    <ul class="rodape__lista">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="produtos.html#pcs">PCs Gamer</a></li>
+                        <li><a href="cadastro.html">Cadastro</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Categorias</h4>
+                    <ul class="rodape__lista">
+                        <li><a href="#pcs">Computadores</a></li>
+                        <li><a href="#notebooks">Notebooks</a></li>
+                        <li><a href="#perifericos">Periféricos</a></li>
+                        <li><a href="#componentes">Componentes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Contato</h4>
+                    <ul class="rodape__lista">
+                        <li>📍 São Paulo - SP</li>
+                        <li><a href="mailto:contato@techforge.com.br">contato@techforge.com.br</a></li>
+                        <li><a href="tel:+5511999999999">(11) 99999-9999</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="rodape__bottom">
+                <p class="rodape__copyright">&copy; 2024 TechForge. Todos os direitos reservados.</p>
+                <div class="rodape__pagamentos">
+                    <span class="rodape__pagamento">💳 Visa</span>
+                    <span class="rodape__pagamento">💳 Master</span>
+                    <span class="rodape__pagamento">📱 Pix</span>
+                    <span class="rodape__pagamento">🏦 Boleto</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

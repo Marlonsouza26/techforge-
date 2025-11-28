@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cadastre-se na TechForge e aproveite ofertas exclusivas em hardware gamer.">
+    
+    <title>Cadastro | TechForge - Hardware Gamer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="glow-effect" aria-hidden="true"></div>
+
+    <!-- ========== CABEÇALHO ========== -->
+    <header class="cabecalho cabecalho--scrolled" id="cabecalho">
+        <div class="cabecalho__container">
+            <a href="index.html" class="cabecalho__logo">
+                <div class="cabecalho__logo-icon">⚡</div>
+                <span>TECH</span>FORGE
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="navegacao" id="navegacao">
+                <ul class="navegacao__lista">
+                    <li><a href="index.html" class="navegacao__link">Home</a></li>
+                    <li><a href="produtos.html" class="navegacao__link">Produtos</a></li>
+                    <li><a href="produtos.html#pcs" class="navegacao__link">PCs Gamer</a></li>
+                    <li><a href="produtos.html#perifericos" class="navegacao__link">Periféricos</a></li>
+                    <li><a href="cadastro.html" class="navegacao__link navegacao__link--ativo">Cadastro</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cabecalho__acoes">
+                <button class="btn-carrinho" id="btnCarrinho" aria-label="Abrir carrinho">
+                    🛒
+                    <span class="btn-carrinho__contador" id="carrinhoContador">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MAIN ========== -->
+    <main id="conteudo-principal">
+        
+        <!-- Hero da Página -->
+        <section class="secao" style="padding-top: calc(var(--espaco-24) + 80px); text-align: center;">
+            <div class="container">
+                <span class="secao__subtitulo">Junte-se a nós</span>
+                <h1 class="secao__titulo">Criar Conta</h1>
+                <div class="linha-decorativa"></div>
+                <p class="secao__descricao">
+                    Cadastre-se para receber ofertas exclusivas, acompanhar 
+                    seus pedidos e muito mais!
+                </p>
+            </div>
+        </section>
+
+        <!-- Formulário de Cadastro -->
+        <section class="secao" style="padding-top: 0;">
+            <div class="container" style="max-width: 800px;">
+                
+                <form class="formulario" id="formularioCadastro" novalidate>
+                    
+                    <!-- Fieldset: Dados Pessoais -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">👤 Dados Pessoais</legend>
+                        
+                        <div class="form-linha">
+                            <div class="form-grupo">
+                                <label for="nome" class="form-label form-label--required">Nome Completo</label>
+                                <input 
+                                    type="text" 
+                                    id="nome" 
+                                    name="nome" 
+                                    class="form-input" 
+                                    placeholder="Digite seu nome completo"
+                                    required
+                                    minlength="3"
+                                    maxlength="100"
+                                    autocomplete="name"
+                                >
+                                <span class="form-erro" id="nome-erro"></span>
+                            </div>
+                            
+                            <div class="form-grupo">
+                                <label for="email" class="form-label form-label--required">E-mail</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-input" 
+                                    placeholder="seu@email.com"
+                                    required
+                                    autocomplete="email"
+                                >
+                                <span class="form-erro" id="email-erro"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-linha">
+                            <div class="form-grupo">
+                                <label for="cpf" class="form-label form-label--required">CPF</label>
+                                <input 
+                                    type="text" 
+                                    id="cpf" 
+                                    name="cpf" 
+                                    class="form-input" 
+                                    placeholder="000.000.000-00"
+                                    required
+                                    maxlength="14"
+                                    inputmode="numeric"
+                                >
+                                <span class="form-erro" id="cpf-erro"></span>
+                            </div>
+                            
+                            <div class="form-grupo">
+                                <label for="telefone" class="form-label form-label--required">Telefone/WhatsApp</label>
+                                <input 
+                                    type="tel" 
+                                    id="telefone" 
+                                    name="telefone" 
+                                    class="form-input" 
+                                    placeholder="(00) 00000-0000"
+                                    required
+                                    maxlength="15"
+                                    inputmode="tel"
+                                    autocomplete="tel"
+                                >
+                                <span class="form-erro" id="telefone-erro"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grupo">
+                            <label for="dataNascimento" class="form-label form-label--required">Data de Nascimento</label>
+                            <input 
+                                type="date" 
+                                id="dataNascimento" 
+                                name="dataNascimento" 
+                                class="form-input"
+                                required
+                                max=""
+                            >
+                            <span class="form-ajuda">Você precisa ter pelo menos 18 anos.</span>
+                            <span class="form-erro" id="dataNascimento-erro"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Fieldset: Endereço -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">📍 Endereço</legend>
+                        
+                        <div class="form-linha">
+                            <div class="form-grupo">
+                                <label for="cep" class="form-label form-label--required">CEP</label>
+                                <input 
+                                    type="text" 
+                                    id="cep" 
+                                    name="cep" 
+                                    class="form-input" 
+                                    placeholder="00000-000"
+                                    required
+                                    maxlength="9"
+                                    inputmode="numeric"
+                                    autocomplete="postal-code"
+                                >
+                                <span class="form-ajuda">Digite o CEP para preenchimento automático.</span>
+                                <span class="form-erro" id="cep-erro"></span>
+                            </div>
+                            
+                            <div class="form-grupo">
+                                <label for="endereco" class="form-label form-label--required">Endereço</label>
+                                <input 
+                                    type="text" 
+                                    id="endereco" 
+                                    name="endereco" 
+                                    class="form-input" 
+                                    placeholder="Rua, Avenida..."
+                                    required
+                                    autocomplete="street-address"
+                                >
+                                <span class="form-erro" id="endereco-erro"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-linha">
+                            <div class="form-grupo">
+                                <label for="numero" class="form-label form-label--required">Número</label>
+                                <input 
+                                    type="text" 
+                                    id="numero" 
+                                    name="numero" 
+                                    class="form-input" 
+                                    placeholder="123"
+                                    required
+                                >
+                                <span class="form-erro" id="numero-erro"></span>
+                            </div>
+                            
+                            <div class="form-grupo">
+                                <label for="complemento" class="form-label">Complemento</label>
+                                <input 
+                                    type="text" 
+                                    id="complemento" 
+                                    name="complemento" 
+                                    class="form-input" 
+                                    placeholder="Apto, Bloco, etc."
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="form-linha">
+                            <div class="form-grupo">
+                                <label for="bairro" class="form-label form-label--required">Bairro</label>
+                                <input 
+                                    type="text" 
+                                    id="bairro" 
+                                    name="bairro" 
+                                    class="form-input" 
+                                    placeholder="Seu bairro"
+                                    required
+                                >
+                                <span class="form-erro" id="bairro-erro"></span>
+                            </div>
+                            
+                            <div class="form-grupo">
+                                <label for="cidade" class="form-label form-label--required">Cidade</label>
+                                <input 
+                                    type="text" 
+                                    id="cidade" 
+                                    name="cidade" 
+                                    class="form-input" 
+                                    placeholder="Sua cidade"
+                                    required
+                                    autocomplete="address-level2"
+                                >
+                                <span class="form-erro" id="cidade-erro"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grupo">
+                            <label for="estado" class="form-label form-label--required">Estado</label>
+                            <select 
+                                id="estado" 
+                                name="estado" 
+                                class="form-select"
+                                required
+                                autocomplete="address-level1"
+                            >
+                                <option value="">Selecione o estado</option>
+                                <option value="AC">Acre</option>
+                                <option value="AL">Alagoas</option>
+                                <option value="AP">Amapá</option>
+                                <option value="AM">Amazonas</option>
+                                <option value="BA">Bahia</option>
+                                <option value="CE">Ceará</option>
+                                <option value="DF">Distrito Federal</option>
+                                <option value="ES">Espírito Santo</option>
+                                <option value="GO">Goiás</option>
+                                <option value="MA">Maranhão</option>
+                                <option value="MT">Mato Grosso</option>
+                                <option value="MS">Mato Grosso do Sul</option>
+                                <option value="MG">Minas Gerais</option>
+                                <option value="PA">Pará</option>
+                                <option value="PB">Paraíba</option>
+                                <option value="PR">Paraná</option>
+                                <option value="PE">Pernambuco</option>
+                                <option value="PI">Piauí</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="RN">Rio Grande do Norte</option>
+                                <option value="RS">Rio Grande do Sul</option>
+                                <option value="RO">Rondônia</option>
+                                <option value="RR">Roraima</option>
+                                <option value="SC">Santa Catarina</option>
+                                <option value="SP">São Paulo</option>
+                                <option value="SE">Sergipe</option>
+                                <option value="TO">Tocantins</option>
+                            </select>
+                            <span class="form-erro" id="estado-erro"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Fieldset: Senha -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">🔒 Segurança</legend>
+                        
+                        <div class="form-linha">
+                            <div class="form-grupo">
+                                <label for="senha" class="form-label form-label--required">Senha</label>
+                                <input 
+                                    type="password" 
+                                    id="senha" 
+                                    name="senha" 
+                                    class="form-input" 
+                                    placeholder="Mínimo 8 caracteres"
+                                    required
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                >
+                                <span class="form-ajuda">Use letras, números e caracteres especiais.</span>
+                                <span class="form-erro" id="senha-erro"></span>
+                                
+                                <!-- Indicador de força da senha -->
+                                <div class="senha-forca" id="senhaForca" style="margin-top: var(--espaco-2); display: none;">
+                                    <div style="display: flex; gap: var(--espaco-1); margin-bottom: var(--espaco-1);">
+                                        <div class="senha-forca__barra" style="flex: 1; height: 4px; background: var(--cor-borda); border-radius: 2px;"></div>
+                                        <div class="senha-forca__barra" style="flex: 1; height: 4px; background: var(--cor-borda); border-radius: 2px;"></div>
+                                        <div class="senha-forca__barra" style="flex: 1; height: 4px; background: var(--cor-borda); border-radius: 2px;"></div>
+                                        <div class="senha-forca__barra" style="flex: 1; height: 4px; background: var(--cor-borda); border-radius: 2px;"></div>
+                                    </div>
+                                    <span class="senha-forca__texto" style="font-size: var(--texto-xs); color: var(--cor-texto-muted);"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-grupo">
+                                <label for="confirmarSenha" class="form-label form-label--required">Confirmar Senha</label>
+                                <input 
+                                    type="password" 
+                                    id="confirmarSenha" 
+                                    name="confirmarSenha" 
+                                    class="form-input" 
+                                    placeholder="Repita a senha"
+                                    required
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                >
+                                <span class="form-erro" id="confirmarSenha-erro"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Fieldset: Preferências -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">⚙️ Preferências</legend>
+                        
+                        <div class="form-grupo">
+                            <label class="form-checkbox-grupo">
+                                <input type="checkbox" name="newsletter" id="newsletter" class="form-checkbox">
+                                <span>Desejo receber ofertas e novidades por e-mail</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-grupo">
+                            <label class="form-checkbox-grupo">
+                                <input type="checkbox" name="whatsapp" id="whatsapp" class="form-checkbox">
+                                <span>Autorizo contato via WhatsApp sobre promoções</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-grupo" style="margin-top: var(--espaco-4);">
+                            <label class="form-checkbox-grupo">
+                                <input type="checkbox" name="termos" id="termos" class="form-checkbox" required>
+                                <span>Li e aceito os <a href="#" style="color: var(--cor-primaria);">Termos de Uso</a> e a <a href="#" style="color: var(--cor-primaria);">Política de Privacidade</a> *</span>
+                            </label>
+                            <span class="form-erro" id="termos-erro"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Botões -->
+                    <div style="display: flex; gap: var(--espaco-4); justify-content: flex-end; margin-top: var(--espaco-6);">
+                        <button type="reset" class="btn btn-ghost">Limpar</button>
+                        <button type="submit" class="btn btn-primario btn-lg" id="btnSubmit">
+                            Criar Conta
+                        </button>
+                    </div>
+                    
+                </form>
+
+                <!-- Login -->
+                <div style="text-align: center; margin-top: var(--espaco-8); padding-top: var(--espaco-8); border-top: 1px solid var(--cor-borda);">
+                    <p style="color: var(--cor-texto-secundario);">
+                        Já tem uma conta? 
+                        <a href="#" style="color: var(--cor-primaria); font-weight: var(--peso-semibold);">Fazer Login</a>
+                    </p>
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== CARRINHO LATERAL ========== -->
+    <div class="carrinho-overlay" id="carrinhoOverlay"></div>
+    <aside class="carrinho-lateral" id="carrinhoLateral">
+        <div class="carrinho__cabecalho">
+            <h2 class="carrinho__titulo">🛒 Meu Carrinho</h2>
+            <button class="carrinho__fechar" id="carrinhoFechar" aria-label="Fechar carrinho">✕</button>
+        </div>
+        
+        <div class="carrinho__conteudo" id="carrinhoConteudo"></div>
+        
+        <div class="carrinho__rodape" id="carrinhoRodape">
+            <div class="carrinho__resumo">
+                <div class="carrinho__resumo-linha">
+                    <span>Subtotal</span>
+                    <span id="carrinhoSubtotal">R$ 0,00</span>
+                </div>
+                <div class="carrinho__resumo-linha">
+                    <span>Frete</span>
+                    <span id="carrinhoFrete">Calcular</span>
+                </div>
+                <div class="carrinho__resumo-total">
+                    <span>Total</span>
+                    <span id="carrinhoTotal">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="btn btn-primario" style="width: 100%;" id="btnFinalizar">
+                Finalizar Compra
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape__grid">
+                <div>
+                    <p class="rodape__logo"><span>TECH</span>FORGE</p>
+                    <p class="rodape__descricao">
+                        Sua loja de hardware gamer de confiança. 
+                        Os melhores componentes, os melhores preços.
+                    </p>
+                    <div class="rodape__social">
+                        <a href="#" class="rodape__social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="rodape__social-link" aria-label="YouTube">▶️</a>
+                        <a href="#" class="rodape__social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="rodape__social-link" aria-label="Discord">🎮</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Navegação</h4>
+                    <ul class="rodape__lista">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="produtos.html#pcs">PCs Gamer</a></li>
+                        <li><a href="cadastro.html">Cadastro</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Categorias</h4>
+                    <ul class="rodape__lista">
+                        <li><a href="produtos.html#pcs">Computadores</a></li>
+                        <li><a href="produtos.html#notebooks">Notebooks</a></li>
+                        <li><a href="produtos.html#perifericos">Periféricos</a></li>
+                        <li><a href="produtos.html#componentes">Componentes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Contato</h4>
+                    <ul class="rodape__lista">
+                        <li>📍 São Paulo - SP</li>
+                        <li><a href="mailto:contato@techforge.com.br">contato@techforge.com.br</a></li>
+                        <li><a href="tel:+5511999999999">(11) 99999-9999</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="rodape__bottom">
+                <p class="rodape__copyright">&copy; 2024 TechForge. Todos os direitos reservados.</p>
+                <div class="rodape__pagamentos">
+                    <span class="rodape__pagamento">💳 Visa</span>
+                    <span class="rodape__pagamento">💳 Master</span>
+                    <span class="rodape__pagamento">📱 Pix</span>
+                    <span class="rodape__pagamento">🏦 Boleto</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/validacao.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

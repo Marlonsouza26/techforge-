@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechForge - Os melhores computadores, notebooks e periféricos gamer. Monte seu PC dos sonhos com os melhores preços do Brasil.">
+    <meta name="keywords" content="computador gamer, PC gamer, notebook, placa de vídeo, processador, periféricos, hardware">
+    <meta name="author" content="TechForge">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TechForge | Computadores & Hardware Gamer">
+    <meta property="og:description" content="Monte seu setup dos sonhos com os melhores preços">
+    
+    <title>TechForge | Computadores & Hardware Gamer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Efeitos de Fundo -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="glow-effect" aria-hidden="true"></div>
+
+    <!-- ========== CABEÇALHO ========== -->
+    <header class="cabecalho" id="cabecalho">
+        <div class="cabecalho__container">
+            <a href="index.html" class="cabecalho__logo">
+                <div class="cabecalho__logo-icon">⚡</div>
+                <span>TECH</span>FORGE
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="navegacao" id="navegacao">
+                <ul class="navegacao__lista">
+                    <li><a href="index.html" class="navegacao__link navegacao__link--ativo">Home</a></li>
+                    <li><a href="produtos.html" class="navegacao__link">Produtos</a></li>
+                    <li><a href="produtos.html#pcs" class="navegacao__link">PCs Gamer</a></li>
+                    <li><a href="produtos.html#perifericos" class="navegacao__link">Periféricos</a></li>
+                    <li><a href="cadastro.html" class="navegacao__link">Cadastro</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cabecalho__acoes">
+                <div class="cabecalho__busca">
+                    <span class="cabecalho__busca-icon">🔍</span>
+                    <input type="search" class="cabecalho__busca-input" placeholder="Buscar produtos..." id="buscaInput">
+                </div>
+                
+                <button class="btn-carrinho" id="btnCarrinho" aria-label="Abrir carrinho">
+                    🛒
+                    <span class="btn-carrinho__contador" id="carrinhoContador">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MAIN ========== -->
+    <main id="conteudo-principal">
+        
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero__bg">
+                <div class="hero__bg-gradient"></div>
+                <div class="hero__grid"></div>
+            </div>
+            
+            <div class="container">
+                <div class="hero__container">
+                    <div class="hero__conteudo">
+                        <div class="hero__badge">
+                            <span class="hero__badge-dot"></span>
+                            Novidades em Estoque
+                        </div>
+                        
+                        <h1 class="hero__titulo">
+                            PODER ABSOLUTO
+                            <span>PARA GAMERS</span>
+                        </h1>
+                        
+                        <p class="hero__descricao">
+                            Monte seu PC dos sonhos com os melhores componentes do mercado. 
+                            Placas de vídeo RTX, processadores de última geração e muito mais.
+                        </p>
+                        
+                        <div class="hero__botoes">
+                            <a href="produtos.html" class="btn btn-primario btn-lg">
+                                Ver Produtos
+                            </a>
+                            <a href="#ofertas" class="btn btn-secundario btn-lg">
+                                🔥 Ofertas
+                            </a>
+                        </div>
+                        
+                        <div class="hero__stats">
+                            <div class="hero__stat">
+                                <span class="hero__stat-numero">500+</span>
+                                <span class="hero__stat-label">Produtos</span>
+                            </div>
+                            <div class="hero__stat">
+                                <span class="hero__stat-numero">50K+</span>
+                                <span class="hero__stat-label">Clientes</span>
+                            </div>
+                            <div class="hero__stat">
+                                <span class="hero__stat-numero">4.9★</span>
+                                <span class="hero__stat-label">Avaliação</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero__imagem">
+                        <img src="images/hero-pc.svg" alt="PC Gamer TechForge com iluminação RGB">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categorias -->
+        <section class="secao" id="categorias">
+            <div class="container">
+                <div class="secao__cabecalho">
+                    <span class="secao__subtitulo">Navegue por</span>
+                    <h2 class="secao__titulo">Categorias</h2>
+                    <div class="linha-decorativa"></div>
+                </div>
+                
+                <div class="categorias-grid" id="categoriasGrid">
+                    <!-- Categorias serão inseridas via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos em Destaque -->
+        <section class="secao secao--alt" id="ofertas">
+            <div class="container">
+                <div class="secao__cabecalho">
+                    <span class="secao__subtitulo">🔥 Imperdíveis</span>
+                    <h2 class="secao__titulo">Ofertas da Semana</h2>
+                    <div class="linha-decorativa"></div>
+                    <p class="secao__descricao">
+                        Os melhores preços em hardware gamer. Aproveite enquanto durar o estoque!
+                    </p>
+                </div>
+                
+                <div class="produtos-grid" id="produtosDestaque">
+                    <!-- Produtos serão inseridos via JavaScript -->
+                </div>
+                
+                <div class="texto-centro" style="margin-top: var(--espaco-12);">
+                    <a href="produtos.html" class="btn btn-outline">Ver Todos os Produtos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner Promocional -->
+        <section class="secao" style="padding: var(--espaco-16) 0;">
+            <div class="container">
+                <div style="background: var(--gradiente-primario); border-radius: var(--borda-radius-xl); padding: var(--espaco-12); text-align: center; position: relative; overflow: hidden;">
+                    <div style="position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"rgba(255,255,255,0.1)\" stroke-width=\"0.5\"/></svg>') repeat; opacity: 0.3;"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <h3 style="font-family: var(--fonte-display); font-size: var(--texto-3xl); color: white; margin-bottom: var(--espaco-4);">
+                            ⚡ MONTE SEU PC PERSONALIZADO
+                        </h3>
+                        <p style="font-size: var(--texto-lg); color: rgba(255,255,255,0.9); margin-bottom: var(--espaco-6); max-width: 600px; margin-left: auto; margin-right: auto;">
+                            Nossa equipe de especialistas monta o PC perfeito para você. 
+                            Garantia de 2 anos e suporte técnico vitalício.
+                        </p>
+                        <a href="cadastro.html" class="btn btn-lg" style="background: white; color: var(--cor-primaria-dark);">
+                            Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Por que escolher -->
+        <section class="secao secao--alt">
+            <div class="container">
+                <div class="secao__cabecalho">
+                    <span class="secao__subtitulo">Vantagens</span>
+                    <h2 class="secao__titulo">Por que TechForge?</h2>
+                    <div class="linha-decorativa"></div>
+                </div>
+                
+                <div class="categorias-grid">
+                    <div class="categoria-card">
+                        <div class="categoria-card__icone">🚚</div>
+                        <h3 class="categoria-card__titulo">Frete Grátis</h3>
+                        <p class="categoria-card__quantidade">Para compras acima de R$ 500</p>
+                    </div>
+                    
+                    <div class="categoria-card">
+                        <div class="categoria-card__icone">🔒</div>
+                        <h3 class="categoria-card__titulo">Compra Segura</h3>
+                        <p class="categoria-card__quantidade">Pagamento 100% protegido</p>
+                    </div>
+                    
+                    <div class="categoria-card">
+                        <div class="categoria-card__icone">🛡️</div>
+                        <h3 class="categoria-card__titulo">Garantia</h3>
+                        <p class="categoria-card__quantidade">Até 2 anos em produtos</p>
+                    </div>
+                    
+                    <div class="categoria-card">
+                        <div class="categoria-card__icone">💬</div>
+                        <h3 class="categoria-card__titulo">Suporte 24h</h3>
+                        <p class="categoria-card__quantidade">Atendimento especializado</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== CARRINHO LATERAL ========== -->
+    <div class="carrinho-overlay" id="carrinhoOverlay"></div>
+    <aside class="carrinho-lateral" id="carrinhoLateral">
+        <div class="carrinho__cabecalho">
+            <h2 class="carrinho__titulo">🛒 Meu Carrinho</h2>
+            <button class="carrinho__fechar" id="carrinhoFechar" aria-label="Fechar carrinho">✕</button>
+        </div>
+        
+        <div class="carrinho__conteudo" id="carrinhoConteudo">
+            <!-- Itens do carrinho serão inseridos via JavaScript -->
+        </div>
+        
+        <div class="carrinho__rodape" id="carrinhoRodape">
+            <div class="carrinho__resumo">
+                <div class="carrinho__resumo-linha">
+                    <span>Subtotal</span>
+                    <span id="carrinhoSubtotal">R$ 0,00</span>
+                </div>
+                <div class="carrinho__resumo-linha">
+                    <span>Frete</span>
+                    <span id="carrinhoFrete">Calcular</span>
+                </div>
+                <div class="carrinho__resumo-total">
+                    <span>Total</span>
+                    <span id="carrinhoTotal">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="btn btn-primario" style="width: 100%;" id="btnFinalizar">
+                Finalizar Compra
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape__grid">
+                <div>
+                    <p class="rodape__logo"><span>TECH</span>FORGE</p>
+                    <p class="rodape__descricao">
+                        Sua loja de hardware gamer de confiança. 
+                        Os melhores componentes, os melhores preços.
+                    </p>
+                    <div class="rodape__social">
+                        <a href="#" class="rodape__social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="rodape__social-link" aria-label="YouTube">▶️</a>
+                        <a href="#" class="rodape__social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="rodape__social-link" aria-label="Discord">🎮</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Navegação</h4>
+                    <ul class="rodape__lista">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="produtos.html#pcs">PCs Gamer</a></li>
+                        <li><a href="cadastro.html">Cadastro</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Categorias</h4>
+                    <ul class="rodape__lista">
+                        <li><a href="produtos.html#pcs">Computadores</a></li>
+                        <li><a href="produtos.html#notebooks">Notebooks</a></li>
+                        <li><a href="produtos.html#perifericos">Periféricos</a></li>
+                        <li><a href="produtos.html#componentes">Componentes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="rodape__titulo">Contato</h4>
+                    <ul class="rodape__lista">
+                        <li>📍 São Paulo - SP</li>
+                        <li><a href="mailto:contato@techforge.com.br">contato@techforge.com.br</a></li>
+                        <li><a href="tel:+5511999999999">(11) 99999-9999</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="rodape__bottom">
+                <p class="rodape__copyright">&copy; 2024 TechForge. Todos os direitos reservados.</p>
+                <div class="rodape__pagamentos">
+                    <span class="rodape__pagamento">💳 Visa</span>
+                    <span class="rodape__pagamento">💳 Master</span>
+                    <span class="rodape__pagamento">📱 Pix</span>
+                    <span class="rodape__pagamento">🏦 Boleto</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
